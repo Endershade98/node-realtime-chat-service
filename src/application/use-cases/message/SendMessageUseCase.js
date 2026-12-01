@@ -2,8 +2,6 @@
 
 const Message = require('../../../domain/entities/Message');
 
-const MessageId = require('../../../domain/value-objects/MessageId');
-const Timestamp = require('../../../domain/value-objects/Timestamp');
 const ConversationId = require('../../../domain/value-objects/ConversationId');
 const UserId = require('../../../domain/value-objects/UserId');
 
@@ -45,12 +43,10 @@ class SendMessageUseCase {
       );
     }
 
-    const message = new Message({
-      id: new MessageId(),
+    const message = Message.create({
       conversationId: cid,
       senderId: uid,
-      content,
-      sentAt: new Timestamp()
+      content
     });
 
     await this.messageRepository.save(message);
